@@ -89,25 +89,8 @@
   .btn{border-radius:10px;padding:10px 16px;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
   .btn:active{transform:scale(.97)}
   .btn.main{background:var(--brand);border-color:var(--brand);color:#fff;min-width:130px}
-  .btn.clear{padding-left:10px;padding-right:10px}
   .btn.main.ok{background:#15803d;border-color:#15803d}
   .btn:disabled{opacity:.6}
-
-  /* notifications */
-  .bell{position:relative;width:42px;height:42px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font-size:20px;padding:0}
-  .bell:active{transform:scale(.97)}
-  .badge{display:none;position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;border:2px solid var(--card)}
-  .badge.on{display:block}
-  .notice{position:fixed;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:35;width:min(340px,calc(100vw - 20px));background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);display:none;overflow:hidden}
-  .notice.on{display:block}
-  .notice h3{margin:0;padding:11px 12px;border-bottom:1px solid var(--bd);font-size:14px}
-  .notice-list{max-height:220px;overflow:auto}
-  .notice-item{display:flex;gap:9px;padding:10px 12px;border-bottom:1px solid var(--bd);font-size:12.5px;line-height:1.35}
-  .notice-item:last-child{border-bottom:0}
-  .notice-dot{flex:none;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--brand)}
-  .notice-item.info .notice-dot{background:#2563eb}
-  .notice-item.success .notice-dot{background:#15803d}
-  .notice-empty{padding:22px 12px;text-align:center;color:var(--mut);font-size:13px}
 
   /* history */
   .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:40;padding:12px}
@@ -115,20 +98,12 @@
   .pn{background:var(--card);border-radius:14px;width:100%;max-width:960px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
   .ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--bd)}
   .ph b{font-size:16px;margin-right:auto}
-  .ph input{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;padding:8px 10px;font-size:16px;width:170px}
-  .ph .nav{border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);width:36px;height:36px;font-size:20px}
-  .ph .rm{display:block;position:static;width:34px;height:34px;font-size:16px}
+  .ph input{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;padding:8px 10px;font-size:16px;width:190px}
+  .ph .rm{position:static;width:34px;height:34px;font-size:16px}
   .chips{display:flex;gap:6px;padding:8px 14px;overflow-x:auto;border-bottom:1px solid var(--bd)}
   .chip{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:18px;padding:6px 13px;font-size:13px;font-weight:600;white-space:nowrap}
   .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
   .hw{overflow:auto;flex:1;-webkit-overflow-scrolling:touch}
-  .calweek,.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px}
-  .calweek{padding-bottom:0;color:var(--mut);font-size:11px;font-weight:700;text-align:center}
-  .calcell{min-width:0;min-height:58px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);padding:5px 2px;text-align:center}
-  button.calcell{font:inherit}
-  .calcell.has{border-color:var(--brand);background:var(--card)}
-  .calcell .cn{display:block;font-weight:700;font-size:13px}
-  .calcell .ca{display:block;margin-top:3px;color:var(--brand);font-size:9px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
   .hw table{font-size:13px;min-width:640px}
   .hw th{position:sticky;top:0;background:var(--card);color:var(--mut);font-size:12px;z-index:1}
   .hw td,.hw th{padding:7px 8px}
@@ -137,8 +112,15 @@
   .hs span{margin-right:auto}
   .hs .btn{padding:9px 14px}
   .hm{padding:28px;text-align:center;color:var(--mut)}
-  .clearmsg{padding:22px 18px;text-align:center;color:var(--fg)}
 
+  .dayrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);background:var(--card);color:var(--fg);padding:12px 14px}
+  .dayrow:active{background:var(--bd)}
+  .dayrow .a{flex:1;min-width:0}
+  .dayrow b{font-size:15px}
+  .dayrow small{display:block;color:var(--mut);font-size:12px}
+  .dayrow .r{text-align:right;font-size:11px;color:var(--mut)}
+  .dayrow .r strong{display:block;font-size:15px;color:var(--fg)}
+  .dayrow .go{color:var(--mut);font-size:20px}
   .dv{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column}
   .dv.on{display:flex}
   .dvt{display:flex;align-items:center;gap:10px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--card);border-bottom:1px solid var(--bd)}
@@ -153,11 +135,8 @@
     .tools input{width:96px}
     .ov{align-items:flex-end;padding:0}
     .pn{border-radius:14px 14px 0 0;max-height:92vh}
-    .ph{flex-wrap:nowrap;gap:6px;padding:10px}
-    .ph input{width:125px;font-size:14px}
-    .calweek,.calgrid{gap:3px;padding-left:6px;padding-right:6px}
-    .calcell{min-height:52px;padding:4px 1px}
-    .calcell .ca{font-size:8px}
+    .ph{flex-wrap:wrap}
+    .ph input{order:3;width:100%;font-size:16px}
     .btn.main{flex:1}
     .brand{font-size:15px}
     .month input{width:106px}
@@ -201,25 +180,15 @@
 
 <nav class="act"><div class="in">
   <span class="dirty" id="dirty">● Save nahi hua</span>
-  <button class="bell" id="bell" onclick="toggleNotifications()" aria-label="Notifications" aria-expanded="false">
-    <span aria-hidden="true">🔔</span>
-    <span class="badge" id="badge">0</span>
-  </button>
   <button class="btn" onclick="openHistory()">History</button>
-  <button class="btn clear" onclick="openClearDialog()">Clear All</button>
   <button class="btn main" id="saveBtn" onclick="save()">Save</button>
 </div></nav>
 
 <div class="ov" id="ov" onclick="if(event.target===this)closeHistory()"><div class="pn">
-  <div class="ph"><b>History</b><button class="nav" onclick="shiftHistory(-1)" aria-label="Pichla mahina">‹</button><input id="hmonth" type="month" onchange="historyMonthChanged()"><button class="nav" onclick="shiftHistory(1)" aria-label="Agla mahina">›</button><button class="rm" onclick="closeHistory()" aria-label="Band karo">✕</button></div>
+  <div class="ph"><b>History</b><button class="rm" onclick="closeHistory()" aria-label="Band karo">✕</button><input id="hq" placeholder="Naam se dhundo" oninput="renderHistory()"></div>
+  <div class="chips" id="chips"></div>
   <div class="hw" id="hlist"></div>
   <div class="hs" id="hs"></div>
-</div></div>
-
-<div class="ov" id="clearOv" onclick="if(event.target===this)closeClearDialog()"><div class="pn" style="max-width:420px">
-  <div class="ph"><b>Clear All</b><button class="rm" onclick="closeClearDialog()" aria-label="Band karo">✕</button></div>
-  <div class="clearmsg" id="clearMsg"></div>
-  <div class="hs"><button class="btn" onclick="saveFromClear()">Save</button><button class="btn main" onclick="clearCurrentDate()">Clear Data</button></div>
 </div></div>
 
 <div class="dv" id="dv">
@@ -238,10 +207,6 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<aside class="notice" id="notice" aria-label="Notifications">
-  <h3>Notifications</h3>
-  <div class="notice-list" id="noticeList"><div class="notice-empty">Koi naya notification nahi hai</div></div>
-</aside>
 
 <script>
 // Apna Apps Script Web app URL yaha paste karo
@@ -257,11 +222,9 @@ const fmt = n => Number(n).toLocaleString('en-IN');
 const n = v => Math.max(0, Math.floor(Number(v)||0));
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-let people = [], monthData = [];
+let people = [];
 let dirty = false;
 let focusLast = false;
-let unreadNotifications = 0;
-let notifications = [];
 
 $('month').value = localDate(new Date()).slice(0,7);
 
@@ -277,35 +240,16 @@ function showDate(){
   $('etoday').style.display = dateManual ? '' : 'none';
 }
 function dateChanged(){
-  setEntryDate($('edate').value || localDate(new Date()));
-}
-function dateToday(){ setEntryDate(localDate(new Date())); }
-function setEntryDate(v){
-  if(v !== entryDate && dirty && !confirm('Is date ka data save nahi hua. Date badalne par ye badlav hat jayenge. Aage badhein?')){
-    showDate();
-    return;
-  }
-  if(v !== entryDate && dirty) setDirty(false);
-  entryDate = v;
-  dateManual = entryDate !== localDate(new Date());
+  const v = $('edate').value, t = localDate(new Date());
+  entryDate = v || t;
+  dateManual = entryDate !== t;
   showDate();
-  const m = entryDate.slice(0,7);
-  if($('month').value !== m){ $('month').value = m; load(); }
-  else showDatePeople();
 }
-function showDatePeople(){
-  if(loadedMonth !== entryDate.slice(0,7)) return;
-  people = monthData.filter(p => p.date === entryDate).map(p => ({
-    ...p, notes:{...p.notes}, isNew:false
-  }));
-  fillDefaults();
-  render();
-  setDirty(false);
-}
+function dateToday(){ dateManual = false; entryDate = localDate(new Date()); showDate(); }
 function syncToday(){                       // raat 12 ke baad page khula ho to date badal jaye
-  if(dateManual || dirty) return;
+  if(dateManual) return;
   const t = localDate(new Date());
-  if(t !== entryDate) setEntryDate(t);
+  if(t !== entryDate){ entryDate = t; showDate(); }
 }
 document.addEventListener('visibilitychange', syncToday);
 window.addEventListener('focus', syncToday);
@@ -430,83 +374,38 @@ function words(n){
   return out.join(' ');
 }
 
-function dstr(v){
-  if(typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
-  return localDate(new Date(v));
-}
+function dstr(v){ return typeof v === 'string' ? v.slice(0,10) : localDate(new Date(v)); }
 let toastT;
 function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>e.classList.remove('show'), 2200); }
-
-function addNotification(message, type='info'){
-  notifications.unshift({message, type, time:new Date()});
-  notifications = notifications.slice(0,8);
-  unreadNotifications++;
-  renderNotifications();
-}
-
-function renderNotifications(){
-  const badge = $('badge');
-  badge.textContent = unreadNotifications > 9 ? '9+' : unreadNotifications;
-  badge.classList.toggle('on', unreadNotifications > 0);
-  if(!notifications.length){
-    $('noticeList').innerHTML = '<div class="notice-empty">Koi naya notification nahi hai</div>';
-    return;
-  }
-  $('noticeList').innerHTML = notifications.map(item=>{
-    const time = item.time.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
-    return `<div class="notice-item ${item.type}"><span class="notice-dot"></span><div><div>${esc(item.message)}</div><small>${time}</small></div></div>`;
-  }).join('');
-}
-
-function toggleNotifications(){
-  const panel = $('notice');
-  const open = panel.classList.toggle('on');
-  $('bell').setAttribute('aria-expanded', open ? 'true' : 'false');
-  if(open){
-    unreadNotifications = 0;
-    renderNotifications();
-  }
-}
 
 function shift(n){
   const [y,m] = $('month').value.split('-').map(Number);
   const d = new Date(y, m-1+n, 1);
-  changeMonth(d.getFullYear()+'-'+pad(d.getMonth()+1));
+  if(dirty && !confirm('Is mahine ka data save nahi hua. Phir bhi mahina badlu?')) return;
+  $('month').value = d.getFullYear()+'-'+pad(d.getMonth()+1); setDirty(false); load();
 }
-function changeMonth(m){
-  if(dirty && !confirm('Is date ka data save nahi hua. Mahina badalne par ye badlav hat jayenge. Aage badhein?')){
-    $('month').value = loadedMonth || entryDate.slice(0,7);
-    return;
-  }
-  setDirty(false);
-  $('month').value = m;
-  if(entryDate.slice(0,7) !== m){
-    entryDate = m+'-01';
-    dateManual = entryDate !== localDate(new Date());
-    showDate();
-  }
-  load();
+function monthChanged(){
+  if(dirty && !confirm('Is mahine ka data save nahi hua. Phir bhi mahina badlu?')) return;
+  setDirty(false); load();
 }
-function monthChanged(){ changeMonth($('month').value); }
 
 let loadedMonth = null, loadSeq = 0;
 
 async function load(){
   const m = $('month').value, seq = ++loadSeq;
   loadedMonth = null;
-  if(URL_API.startsWith('PASTE')){ monthData = []; people = []; fillDefaults(); render(); toast('Pehle file me Web app URL daalo'); return; }
+  if(URL_API.startsWith('PASTE')){ people = []; fillDefaults(); render(); toast('Pehle file me Web app URL daalo'); return; }
   try{
     const r = await fetch(URL_API + '?month=' + m);
     const rows = await r.json();
     if(seq !== loadSeq) return;                       // purana jawab, ignore
     if(!Array.isArray(rows)) throw new Error('galat jawab aaya');
-    monthData = rows.map(r => {
+    people = rows.map(r => {
       const notes = {}; DEN.forEach((d,i)=> notes[d] = r[2+i] === 0 ? '' : r[2+i]);
       return {name:String(r[1]), date:dstr(r[0]), isNew:false, notes, chiller: r[9] === 0 ? '' : r[9]};
     });
-    loadedMonth = m;
-    showDatePeople();
-  }catch(e){ if(seq === loadSeq){ toast('Data load nahi hua, save band hai. Page refresh karo.'); addNotification('Data load nahi hua', 'info'); } }
+    fillDefaults(); render(); setDirty(false); loadedMonth = m;
+  }catch(e){ if(seq === loadSeq) toast('Data load nahi hua, save band hai. Page refresh karo.'); }
 }
 
 async function save(){
@@ -524,65 +423,39 @@ async function save(){
     return;
   }
 
-  if(entryDate.slice(0,7) !== m){
+  // nayi entry ki date is mahine ki honi chahiye
+  if(people.some(p => p.name.trim() && p.isNew && entryDate.slice(0,7) !== m)){
     toast('Entry ki date is mahine ki nahi hai. Date ya mahina theek karo.');
     $('edate').scrollIntoView({block:'center'}); $('edate').focus();
     return;
   }
 
-  const savedPeople = people.filter(p => p.name.trim());
-  if(!savedPeople.length && monthData.some(p => p.date === entryDate) &&
-     !confirm('Is date ka sara hisaab sheet se hat jayega. Pakka?')) return;
-
-  const apiRow = p => ({
-    person:p.name.trim(), date:p.date,
+  const rows = people.filter(p => p.name.trim()).map(p => ({
+    person:p.name.trim(), date: p.isNew ? entryDate : p.date,
     notes:Object.fromEntries(DEN.map(d => [d, n(p.notes[d])])),
     chiller:n(p.chiller)
-  });
-  const rows = [
-    ...monthData.filter(p => p.date !== entryDate && p.name.trim()).map(apiRow),
-    ...savedPeople.map(p => apiRow({...p, date:entryDate}))
-  ];
+  }));
+  if(!rows.length && !confirm('Koi ladka nahi hai. Is mahine ka saara data sheet se hat jayega. Pakka?')) return;
 
   const b = $('saveBtn'); b.disabled = true; b.textContent = 'Saving...';
   try{
     const r = await fetch(URL_API, {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({month:m, rows})});
     const j = await r.json();
-    if(j.ok){
-      const current = savedPeople.map(p => ({...p, name:p.name.trim(), date:entryDate, isNew:false, notes:{...p.notes}}));
-      monthData = [...monthData.filter(p => p.date !== entryDate), ...current];
-      people.forEach(p => { if(p.name.trim()){ p.isNew = false; p.date = entryDate; } });
-      setDirty(false); b.classList.add('ok'); b.textContent = '✔ Saved'; toast('Hisab save ho gaya'); addNotification('Hisab save ho gaya', 'success'); setTimeout(()=>{ b.classList.remove('ok'); b.textContent = 'Save'; }, 1600);
-    }
+    if(j.ok){ people.forEach(p => { if(p.name.trim() && p.isNew){ p.isNew = false; p.date = entryDate; } }); setDirty(false); b.classList.add('ok'); b.textContent = '✔ Saved'; toast('Hisab save ho gaya'); setTimeout(()=>{ b.classList.remove('ok'); b.textContent = 'Save'; }, 1600); }
     else { toast('Save nahi hua, dobara try karo'); b.textContent = 'Save'; }
   }catch(e){ toast('Save nahi hua: ' + e.message); b.textContent = 'Save'; }
   b.disabled = false;
 }
 
-function openClearDialog(){
-  if(loadedMonth !== $('month').value){ toast('Pehle is mahine ka data load hone dein'); return; }
-  $('clearMsg').textContent = `${fmtD(entryDate)} ka hisaab clear karna hai? Save se pehle current hisaab save karein, ya Clear Data se is date ki screen khali karein.`;
-  $('clearOv').classList.add('on');
-}
-function closeClearDialog(){ $('clearOv').classList.remove('on'); }
-function saveFromClear(){ closeClearDialog(); save(); }
-function clearCurrentDate(){
-  people = Array.from({length:DEFAULT_COLS}, () => newPerson());
-  render();
-  setDirty(true);
-  closeClearDialog();
-  toast('Screen khali hai; delete karne ke liye Save dabayein');
-}
-
 // ---------- History (date-wise) ----------
-let histData = [], histMonths = [], histCalMonth = '';
+let histData = [], histMonths = [], histMonth = 'all';
 const fmtD = iso => iso.slice(8,10) + '/' + iso.slice(5,7) + '/' + iso.slice(0,4);
 const dayName = iso => { const [y,m,d] = iso.split('-').map(Number); return DAYS[new Date(y, m-1, d).getDay()]; };
 
 async function openHistory(){
   if(URL_API.startsWith('PASTE')){ toast('Pehle file me Web app URL daalo'); return; }
   $('ov').classList.add('on');
-  $('hs').innerHTML = '';
+  $('chips').innerHTML = ''; $('hs').innerHTML = '';
   $('hlist').innerHTML = '<div class="hm">Load ho raha hai...</div>';
   try{
     const ms = await (await fetch(URL_API + '?action=months')).json();
@@ -590,57 +463,38 @@ async function openHistory(){
       const rows = await (await fetch(URL_API + '?month=' + m)).json();
       return rows.map(r => ({month:m, date:dstr(r[0]), name:String(r[1]), notes:r.slice(2,8).map(Number), nt:Number(r[8])||0, ch:Number(r[9])||0, tot:Number(r[10])||0}));
     }));
-    histMonths = ms;
-    histData = parts.flat();
-    const selected = $('month').value;
-    histCalMonth = histMonths.includes(selected) ? selected : histMonths.slice().sort().pop() || selected;
-    $('hmonth').value = histCalMonth;
+    histMonths = ms; histData = parts.flat(); histMonth = 'all';
     renderHistory();
   }catch(e){ $('hlist').innerHTML = '<div class="hm">Error: ' + esc(e.message) + '</div>'; }
 }
 function closeHistory(){ $('ov').classList.remove('on'); }
-function shiftHistory(delta){
-  const [y,m] = histCalMonth.split('-').map(Number);
-  const d = new Date(y, m-1+delta, 1);
-  histCalMonth = d.getFullYear()+'-'+pad(d.getMonth()+1);
-  $('hmonth').value = histCalMonth;
-  renderHistory();
-}
-function historyMonthChanged(){ histCalMonth = $('hmonth').value; renderHistory(); }
-function openMonth(m, date){
+function pickMonth(m){ histMonth = m; renderHistory(); }
+function openMonth(m){
   if(dirty && !confirm('Abhi ka data save nahi hua. Phir bhi mahina badlu?')) return;
-  $('month').value = m;
-  if(date) entryDate = date;
-  else if(entryDate.slice(0,7) !== m) entryDate = m+'-01';
-  dateManual = entryDate !== localDate(new Date());
-  showDate();
-  setDirty(false); closeDay(); closeHistory(); load();
+  $('month').value = m; setDirty(false); closeDay(); closeHistory(); load();
 }
 
 function renderHistory(){
-  if(!histCalMonth){ $('hlist').innerHTML = '<div class="hm">Koi data nahi mila</div>'; $('hs').innerHTML = ''; return; }
-  const [y,m] = histCalMonth.split('-').map(Number);
-  const first = new Date(y, m-1, 1).getDay();
-  const count = new Date(y, m, 0).getDate();
+  const q = $('hq').value.trim().toLowerCase();
+  $('chips').innerHTML = ['all', ...histMonths].map(m =>
+    `<button class="chip ${m===histMonth?'on':''}" onclick="pickMonth('${m}')">${m==='all'?'Sab':m}</button>`).join('');
+  const rows = histData.filter(r => (histMonth==='all' || r.month===histMonth) && (!q || r.name.toLowerCase().includes(q)));
+  if(!rows.length){ $('hlist').innerHTML = '<div class="hm">Koi data nahi mila</div>'; $('hs').innerHTML = ''; return; }
   const days = {};
-  histData.filter(r => r.month === histCalMonth).forEach(r => {
-    const d = days[r.date] || (days[r.date] = {date:r.date, n:0, tot:0});
-    d.n++; d.tot += r.tot;
+  rows.forEach(r => {
+    const d = days[r.date] || (days[r.date] = {date:r.date, n:0, nt:0, tot:0});
+    d.n++; d.nt += r.nt; d.tot += r.tot;
   });
-  let calendar = '<div class="calweek">' + ['Rav','Som','Man','Bud','Gur','Shu','Sha'].map(d => `<span>${d}</span>`).join('') + '</div><div class="calgrid">';
-  for(let i=0;i<first;i++) calendar += '<span aria-hidden="true"></span>';
-  for(let d=1;d<=count;d++){
-    const iso = histCalMonth+'-'+pad(d), entry = days[iso];
-    calendar += entry
-      ? `<button class="calcell has" onclick="openDay('${iso}')" aria-label="${d} ${dayName(iso)}, ₹${fmt(entry.tot)}"><span class="cn">${d}</span><span class="ca">₹${fmt(entry.tot)}</span></button>`
-      : `<div class="calcell"><span class="cn">${d}</span></div>`;
-  }
-  calendar += '</div>';
-  $('hlist').innerHTML = calendar;
-  const activeDays = Object.values(days);
-  const total = activeDays.reduce((s,d) => s + d.tot, 0);
-  $('hs').innerHTML = `<span>${activeDays.length} din · Cash+Chiller ₹${fmt(total)}</span>` +
-    `<button class="btn main" onclick="openMonth('${histCalMonth}')">Ye mahina edit karo</button>`;
+  const list = Object.values(days).sort((a,b) => b.date.localeCompare(a.date));
+  $('hlist').innerHTML = list.map(d =>
+    `<button class="dayrow" onclick="openDay('${d.date}')">
+       <div class="a"><b>${fmtD(d.date)}</b><small>${dayName(d.date)} · ${d.n} ladke${q ? ' (' + esc(q) + ')' : ''}</small></div>
+       <div class="r">Notes<strong>${fmt(d.nt)}</strong></div>
+       <div class="r">Cash+Chiller<strong>${fmt(d.tot)}</strong></div>
+       <span class="go">›</span></button>`).join('');
+  const sum = list.reduce((s,d) => s + d.tot, 0);
+  $('hs').innerHTML = `<span>${list.length} din · Cash+Chiller ₹${fmt(sum)}</span>` +
+    (histMonth !== 'all' ? `<button class="btn main" onclick="openMonth('${histMonth}')">Ye mahina edit karo</button>` : '');
 }
 
 // kisi date par click -> us din ka poora page (sirf dekhne ke liye)
@@ -669,7 +523,7 @@ function openDay(date){
   $('dgg').textContent = fmt(notes + ch);
   $('dwords').innerHTML = '<span>' + words(notes) + '</span>';
   const month = rows[0] ? rows[0].month : date.slice(0,7);
-  $('dvfoot').innerHTML = `<button class="btn main" style="width:100%" onclick="openMonth('${month}','${date}')">Edit karne ke liye ${month} kholo</button>`;
+  $('dvfoot').innerHTML = `<button class="btn main" style="width:100%" onclick="openMonth('${month}')">Edit karne ke liye ${month} kholo</button>`;
   $('dv').classList.add('on');
   $('dv').querySelector('.dvb').scrollTop = 0;
 }
@@ -677,16 +531,7 @@ function closeDay(){ $('dv').classList.remove('on'); }
 
 document.addEventListener('keydown', e => {
   if(e.key !== 'Escape') return;
-  if($('clearOv').classList.contains('on')) closeClearDialog();
-  else if($('dv').classList.contains('on')) closeDay();
-  else if($('notice').classList.contains('on')) toggleNotifications();
-  else closeHistory();
-});
-
-document.addEventListener('pointerdown', e=>{
-  if(!$('notice').classList.contains('on')) return;
-  if(e.target.closest('#notice') || e.target.closest('#bell')) return;
-  toggleNotifications();
+  if($('dv').classList.contains('on')) closeDay(); else closeHistory();
 });
 
 fillDefaults(); render(); load();
