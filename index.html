@@ -46,6 +46,19 @@
   .addtop{border:1px solid var(--brand);color:var(--brand);background:none;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;white-space:nowrap}
   .addtop:active{background:var(--brand);color:#fff}
 
+  /* standalone calculator */
+  .calculator{margin:12px auto 0;max-width:380px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+  .calculator h2{margin:0;font-size:15px}
+  .calc-head{display:flex;align-items:center;margin-bottom:8px}
+  .calc-head small{margin-left:auto;color:var(--mut);font-size:11px}
+  .calc-display{display:block;width:100%;overflow:auto;text-align:right;padding:10px 12px;margin-bottom:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);font-size:24px;font-weight:700;white-space:nowrap}
+  .calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .calc-keys button{min-height:44px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font-size:17px;font-weight:600}
+  .calc-keys button:active{background:var(--bd)}
+  .calc-keys .op{color:var(--brand)}
+  .calc-keys .eq{background:var(--brand);border-color:var(--brand);color:#fff}
+  .calc-keys .zero{grid-column:span 2}
+
   /* table (sheet jaisa compact) */
   .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--bd);border-radius:10px}
   table{border-collapse:collapse;width:100%}
@@ -90,6 +103,7 @@
   .btn:active{transform:scale(.97)}
   .btn.main{background:var(--brand);border-color:var(--brand);color:#fff;min-width:130px}
   .btn.main.ok{background:#15803d;border-color:#15803d}
+  .btn.danger{color:var(--brand);border-color:var(--brand)}
   .btn:disabled{opacity:.6}
 
   /* history */
@@ -176,11 +190,36 @@
     <button class="addtop" onclick="addPerson()">＋ Naya ladka</button>
   </div>
   <div class="tw"><table id="tbl"></table></div>
+  <section class="calculator" aria-label="Calculator">
+    <div class="calc-head"><h2>Calculator</h2><small>Hisab se alag · date badalne par nahi mitega</small></div>
+    <output class="calc-display" id="calcDisplay" aria-live="polite">0</output>
+    <div class="calc-keys">
+      <button type="button" data-calc="clear">C</button>
+      <button type="button" data-calc="back">⌫</button>
+      <button type="button" class="op" data-calc="operator" data-value="/">÷</button>
+      <button type="button" class="op" data-calc="operator" data-value="*">×</button>
+      <button type="button" data-calc="digit" data-value="7">7</button>
+      <button type="button" data-calc="digit" data-value="8">8</button>
+      <button type="button" data-calc="digit" data-value="9">9</button>
+      <button type="button" class="op" data-calc="operator" data-value="-">−</button>
+      <button type="button" data-calc="digit" data-value="4">4</button>
+      <button type="button" data-calc="digit" data-value="5">5</button>
+      <button type="button" data-calc="digit" data-value="6">6</button>
+      <button type="button" class="op" data-calc="operator" data-value="+">+</button>
+      <button type="button" data-calc="digit" data-value="1">1</button>
+      <button type="button" data-calc="digit" data-value="2">2</button>
+      <button type="button" data-calc="digit" data-value="3">3</button>
+      <button type="button" class="eq" data-calc="equals">=</button>
+      <button type="button" class="zero" data-calc="digit" data-value="0">0</button>
+      <button type="button" data-calc="decimal">.</button>
+    </div>
+  </section>
 </main>
 
 <nav class="act"><div class="in">
   <span class="dirty" id="dirty">● Save nahi hua</span>
   <button class="btn" onclick="openHistory()">History</button>
+  <button class="btn danger" onclick="clearAll()">Clear All</button>
   <button class="btn main" id="saveBtn" onclick="save()">Save</button>
 </div></nav>
 
@@ -213,7 +252,16 @@
 const URL_API = "https://script.google.com/macros/s/AKfycbwTD403hJmvAWev7JwUqU7Dw5UjEE8sGgGnnt2tBu3ouHGwWuCOhDXzPwKet8OKk0Nk/exec";
 
 const DEN = [500,200,100,50,20,10];
-const DEFAULT_COLS = 5;
+const DEFAULT_NAMES = ['ISHWAR','KRISHNA','MAYUR','VASU','ARJUN','OSR','SAGOR'];
+const ROSTER_KEY = 'hisab-roster';
+const savedRoster = localStorage.getItem(ROSTER_KEY);
+let roster = savedRoster === null ? [...DEFAULT_NAMES] : JSON.parse(savedRoster);
+if(!Array.isArray(roster) || !roster.every(name => typeof name === 'string')) throw new Error('Saved ladko ke naam sahi format me nahi hain');
+if(savedRoster === null) localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+const calculatorKey = 'hisab-calculator';
+const calculatorDefault = {display:'0', operand:null, operator:null, overwrite:false};
+const savedCalculator = localStorage.getItem(calculatorKey);
+let calculator = savedCalculator === null ? {...calculatorDefault} : JSON.parse(savedCalculator);
 const COLORS = ['#b91c1c','#1d4ed8','#15803d','#7e22ce','#c2410c','#0e7490','#a21caf','#4d7c0f'];
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2,'0');
@@ -239,17 +287,46 @@ function showDate(){
   $('ehint').textContent = dateManual ? 'haath se badli' : 'device se auto';
   $('etoday').style.display = dateManual ? '' : 'none';
 }
+let changingDate = false;
+function clearEntryData(){
+  people = [];
+  fillDefaults();
+  $('q').value = '';
+  setDirty(false);
+  render();
+}
+async function changeDate(nextDate, manual){
+  if(changingDate || !nextDate || nextDate === entryDate) return;
+  changingDate = true;
+  const oldDate = entryDate;
+  if(dirty){
+    const [y,m,d] = oldDate.split('-').map(Number);
+    const label = d + '/' + pad(m) + '/' + y;
+    if(confirm('Do you want to save this hisab of ' + label + ' date?')){
+      const saved = await save();
+      if(!saved){ changingDate = false; return; }
+    }
+  }
+  entryDate = nextDate;
+  dateManual = manual;
+  const month = nextDate.slice(0,7);
+  if($('month').value !== month){
+    $('month').value = month;
+  }
+  showDate();
+  await load();
+  toast('Date ka hisab load ho gaya');
+  changingDate = false;
+}
 function dateChanged(){
   const v = $('edate').value, t = localDate(new Date());
-  entryDate = v || t;
-  dateManual = entryDate !== t;
-  showDate();
+  changeDate(v || t, (v || t) !== t);
 }
-function dateToday(){ dateManual = false; entryDate = localDate(new Date()); showDate(); }
+function dateToday(){ changeDate(localDate(new Date()), false); }
 function syncToday(){                       // raat 12 ke baad page khula ho to date badal jaye
   if(dateManual) return;
   const t = localDate(new Date());
-  if(t !== entryDate){ entryDate = t; showDate(); }
+  if(t !== entryDate) changeDate(t, false);
 }
 document.addEventListener('visibilitychange', syncToday);
 window.addEventListener('focus', syncToday);
@@ -259,24 +336,34 @@ showDate();
 function setDirty(v){ dirty = v; $('dirty').classList.toggle('on', v); }
 window.addEventListener('beforeunload', e => { if(dirty){ e.preventDefault(); e.returnValue=''; } });
 
-function newPerson(){
+function newPerson(name=''){
   const notes = {}; DEN.forEach(d => notes[d] = '');
-  return {name:'', date:'', isNew:true, notes, chiller:''};   // date save par entry date se lagegi
+  return {name, date:'', isNew:true, notes, chiller:''};   // date save par entry date se lagegi
 }
 function hasData(p){ return p.name.trim() || p.chiller !== '' || DEN.some(d => p.notes[d] !== ''); }
-function fillDefaults(){ while(people.length < DEFAULT_COLS) people.push(newPerson()); }
+function saveRoster(){ roster = people.map(p => p.name); localStorage.setItem(ROSTER_KEY, JSON.stringify(roster)); }
+function fillDefaults(){ while(people.length < roster.length) people.push(newPerson(roster[people.length])); }
 
-function addPerson(){ people.push(newPerson()); focusLast = true; setDirty(true); render(); }
+function addPerson(){ people.push(newPerson()); saveRoster(); focusLast = true; setDirty(true); render(); }
+function clearAll(){
+  if(!confirm('Saare ladke aur numbers clear kar du? Sheet se permanent hatane ke liye phir Save dabana.')) return;
+  people = people.map(p => newPerson(p.name));
+  saveRoster();
+  $('q').value = '';
+  setDirty(true);
+  render();
+  toast('Sab clear ho gaya — permanent karne ke liye Save dabao');
+}
 function removePerson(i){
   if(hasData(people[i]) && !confirm((people[i].name || 'Ye column') + ' hata du? (Save karne par sheet se bhi hat jayega)')) return;
-  people.splice(i,1); setDirty(true); render();
+  people.splice(i,1); saveRoster(); setDirty(true); render();
 }
 
 function render(){
   const col = i => COLORS[i % COLORS.length];
   let h = '<thead><tr><th class="lab"></th>';
   people.forEach((p,i)=>{
-    h += `<th class="nm" data-i="${i}" style="--c:${col(i)}"><input placeholder="Naam" autocomplete="off" value="${esc(p.name)}" oninput="people[${i}].name=this.value;setDirty(true);applyFilter()"><button class="rm" aria-label="Hatao" onpointerdown="event.preventDefault()" onclick="removePerson(${i})">✕</button></th>`;
+    h += `<th class="nm" data-i="${i}" style="--c:${col(i)}"><input placeholder="Naam" autocomplete="off" value="${esc(p.name)}" oninput="people[${i}].name=this.value;saveRoster();setDirty(true);applyFilter()"><button class="rm" aria-label="Hatao" onpointerdown="event.preventDefault()" onclick="removePerson(${i})">✕</button></th>`;
   });
   h += '<th class="tt tn">NOTE</th><th class="tt ta">₹</th></tr></thead><tbody>';
 
@@ -311,8 +398,52 @@ function applyFilter(){
   });
 }
 
+document.addEventListener('paste', e => {
+  const target = e.target;
+  if(!(target instanceof HTMLInputElement) || (!target.matches('.tw .num') && !target.matches('.tw .nm input'))) return;
+  const text = e.clipboardData?.getData('text/plain') || '';
+  const lines = text.replace(/\r/g, '').split('\n');
+  while(lines.length > 1 && lines[lines.length-1] === '') lines.pop();
+  const cells = lines.map(line => line.split('\t'));
+  if(cells.length === 1 && cells[0].length === 1) return;
+  e.preventDefault();
+
+  if(target.matches('.num')){
+    const body = target.closest('tbody');
+    const rows = [...body.rows].map(row => [...row.querySelectorAll('.num')]);
+    const startRow = [...body.rows].indexOf(target.closest('tr'));
+    const startCol = rows[startRow].indexOf(target);
+    cells.forEach((line, r) => line.forEach((value, c) => {
+      const input = rows[startRow + r]?.[startCol + c];
+      if(!input) return;
+      const clean = value.trim().replace(/[,\s₹]/g, '');
+      if(clean && !/^\d+$/.test(clean)) return;
+      input.value = clean;
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+    }));
+    return;
+  }
+
+  const start = [...target.closest('tr').querySelectorAll('.nm input')].indexOf(target);
+  const pastedNames = cells.flat();
+  while(people.length < start + pastedNames.length) people.push(newPerson());
+  pastedNames.forEach((name, i) => { people[start+i].name = name.trim(); });
+  saveRoster(); setDirty(true); render();
+  document.querySelectorAll('.nm input')[start].focus();
+});
+
 // Enter: usi ladke ke niche wale box me, phir agle ladke me
 document.addEventListener('keydown', e=>{
+  if((e.key === 'ArrowUp' || e.key === 'ArrowDown') && e.target.matches('.tw .num')){
+    e.preventDefault();
+    const body = e.target.closest('tbody');
+    const rows = [...body.rows].map(row => [...row.querySelectorAll('.num')]);
+    const rowIndex = [...body.rows].indexOf(e.target.closest('tr'));
+    const colIndex = rows[rowIndex].indexOf(e.target);
+    const next = rows[rowIndex + (e.key === 'ArrowUp' ? -1 : 1)]?.[colIndex];
+    if(next){ next.focus(); next.select(); }
+    return;
+  }
   if(e.key !== 'Enter' || !e.target.matches('.tw .num')) return;
   const all = [...document.querySelectorAll('.tw .num')].sort((a,b)=>
     (+a.parentNode.dataset.i - +b.parentNode.dataset.i) || (a.closest('tr').rowIndex - b.closest('tr').rowIndex));
@@ -378,6 +509,55 @@ function dstr(v){ return typeof v === 'string' ? v.slice(0,10) : localDate(new D
 let toastT;
 function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>e.classList.remove('show'), 2200); }
 
+function renderCalculator(){ $('calcDisplay').textContent = calculator.display; }
+function storeCalculator(){
+  localStorage.setItem(calculatorKey, JSON.stringify(calculator));
+  renderCalculator();
+}
+function calculatorResult(a,b,op){
+  if(op === '/' && b === 0){ toast('Zero se divide nahi kar sakte'); return null; }
+  const result = op === '+' ? a+b : op === '-' ? a-b : op === '*' ? a*b : a/b;
+  return String(Math.round((result + Number.EPSILON) * 100) / 100);
+}
+function calculatorAction(action, value){
+  if(action === 'clear'){
+    calculator = {...calculatorDefault};
+  }else if(action === 'digit'){
+    calculator.display = calculator.overwrite || calculator.display === '0' ? value : calculator.display + value;
+    calculator.overwrite = false;
+  }else if(action === 'decimal'){
+    if(calculator.overwrite){ calculator.display = '0.'; calculator.overwrite = false; }
+    else if(!calculator.display.includes('.')) calculator.display += '.';
+  }else if(action === 'back'){
+    calculator.display = calculator.overwrite ? '0' : calculator.display.slice(0,-1) || '0';
+    calculator.overwrite = false;
+  }else if(action === 'operator'){
+    if(calculator.operand !== null && calculator.operator && !calculator.overwrite){
+      const result = calculatorResult(calculator.operand, Number(calculator.display), calculator.operator);
+      if(result === null) return;
+      calculator.display = result;
+    }
+    calculator.operand = Number(calculator.display);
+    calculator.operator = value;
+    calculator.overwrite = true;
+  }else if(action === 'equals' && calculator.operand !== null && calculator.operator){
+    const result = calculatorResult(calculator.operand, Number(calculator.display), calculator.operator);
+    if(result === null) return;
+    calculator.display = result;
+    calculator.operand = null;
+    calculator.operator = null;
+    calculator.overwrite = true;
+  }else{
+    return;
+  }
+  storeCalculator();
+}
+document.querySelector('.calc-keys').addEventListener('click', e => {
+  const button = e.target.closest('button[data-calc]');
+  if(button) calculatorAction(button.dataset.calc, button.dataset.value);
+});
+renderCalculator();
+
 function shift(n){
   const [y,m] = $('month').value.split('-').map(Number);
   const d = new Date(y, m-1+n, 1);
@@ -394,24 +574,33 @@ let loadedMonth = null, loadSeq = 0;
 async function load(){
   const m = $('month').value, seq = ++loadSeq;
   loadedMonth = null;
+  people = roster.map(name => newPerson(name));
+  render(); setDirty(false);
   if(URL_API.startsWith('PASTE')){ people = []; fillDefaults(); render(); toast('Pehle file me Web app URL daalo'); return; }
   try{
     const r = await fetch(URL_API + '?month=' + m);
     const rows = await r.json();
     if(seq !== loadSeq) return;                       // purana jawab, ignore
     if(!Array.isArray(rows)) throw new Error('galat jawab aaya');
-    people = rows.map(r => {
-      const notes = {}; DEN.forEach((d,i)=> notes[d] = r[2+i] === 0 ? '' : r[2+i]);
-      return {name:String(r[1]), date:dstr(r[0]), isNew:false, notes, chiller: r[9] === 0 ? '' : r[9]};
+    const dayRows = rows.filter(r => dstr(r[0]) === entryDate);
+    const byName = new Map();
+    dayRows.forEach(r => {
+      const name = String(r[1]).trim();
+      if(!name) return;
+      const current = byName.get(name) || {name, date:dstr(r[0]), isNew:false, notes:Object.fromEntries(DEN.map(d=>[d,''])), chiller:''};
+      DEN.forEach((d,i)=> current.notes[d] = r[2+i] === 0 ? '' : r[2+i]);
+      if(r[9] !== 0) current.chiller = r[9];
+      byName.set(name, current);
     });
-    fillDefaults(); render(); setDirty(false); loadedMonth = m;
+    people = roster.map(name => byName.get(name) || newPerson(name));
+    render(); setDirty(false); loadedMonth = m;
   }catch(e){ if(seq === loadSeq) toast('Data load nahi hua, save band hai. Page refresh karo.'); }
 }
 
 async function save(){
-  if(URL_API.startsWith('PASTE')){ toast('Pehle file me Web app URL daalo'); return; }
+  if(URL_API.startsWith('PASTE')){ toast('Pehle file me Web app URL daalo'); return false; }
   const m = $('month').value;
-  if(loadedMonth !== m){ toast('Is mahine ka data load nahi hua. Page refresh karke phir save karo.'); return; }
+  if(loadedMonth !== m){ toast('Is mahine ka data load nahi hua. Page refresh karke phir save karo.'); return false; }
 
   // number hain par naam nahi -> save mat karo, warna wo column chup-chap ud jata
   const bad = people.findIndex(p => !p.name.trim() && (p.chiller !== '' || DEN.some(d => p.notes[d] !== '')));
@@ -420,14 +609,14 @@ async function save(){
     const el = document.querySelectorAll('.nm input')[bad];
     el.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); el.focus();
     toast('Is column me number hain par naam nahi hai');
-    return;
+    return false;
   }
 
   // nayi entry ki date is mahine ki honi chahiye
   if(people.some(p => p.name.trim() && p.isNew && entryDate.slice(0,7) !== m)){
     toast('Entry ki date is mahine ki nahi hai. Date ya mahina theek karo.');
     $('edate').scrollIntoView({block:'center'}); $('edate').focus();
-    return;
+    return false;
   }
 
   const rows = people.filter(p => p.name.trim()).map(p => ({
@@ -435,16 +624,17 @@ async function save(){
     notes:Object.fromEntries(DEN.map(d => [d, n(p.notes[d])])),
     chiller:n(p.chiller)
   }));
-  if(!rows.length && !confirm('Koi ladka nahi hai. Is mahine ka saara data sheet se hat jayega. Pakka?')) return;
+  if(!rows.length && !confirm('Koi ladka nahi hai. Is mahine ka saara data sheet se hat jayega. Pakka?')) return false;
 
   const b = $('saveBtn'); b.disabled = true; b.textContent = 'Saving...';
   try{
     const r = await fetch(URL_API, {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({month:m, rows})});
     const j = await r.json();
     if(j.ok){ people.forEach(p => { if(p.name.trim() && p.isNew){ p.isNew = false; p.date = entryDate; } }); setDirty(false); b.classList.add('ok'); b.textContent = '✔ Saved'; toast('Hisab save ho gaya'); setTimeout(()=>{ b.classList.remove('ok'); b.textContent = 'Save'; }, 1600); }
-    else { toast('Save nahi hua, dobara try karo'); b.textContent = 'Save'; }
-  }catch(e){ toast('Save nahi hua: ' + e.message); b.textContent = 'Save'; }
+    else { toast('Save nahi hua, dobara try karo'); b.textContent = 'Save'; b.disabled = false; return false; }
+  }catch(e){ toast('Save nahi hua: ' + e.message); b.textContent = 'Save'; b.disabled = false; return false; }
   b.disabled = false;
+  return true;
 }
 
 // ---------- History (date-wise) ----------
